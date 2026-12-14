@@ -36,11 +36,20 @@ jobs:
             node --check "$script"
             cp "$script" _site/
           done
-          # Use the configured Pages address for both social preview URLs.
+          # Keep the canonical address, sitemap and sharing links in sync.
           test -n "$SITE_URL"
-          sed "s|https://rawads.design/|${SITE_URL%/}/|g" index.html > _site/index.html
+          for file in index.html robots.txt sitemap.xml; do
+            sed "s|https://rawads.design/|${SITE_URL%/}/|g" "$file" > "_site/$file"
+          done
           cp styles.css _site/
           cp -R assets _site/
+      - name: Publish IndexNow verification file
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [[ "$INDEXNOW_KEY" =~ ^[a-f0-9]{32}$ ]]; then
+            printf '%s' "$INDEXNOW_KEY" > "_site/$INDEXNOW_KEY.txt"
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
