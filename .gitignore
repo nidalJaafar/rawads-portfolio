@@ -1,0 +1,8 @@
+_site/
+.DS_Store
+node_modules/
+.env*
+# Unused early design assets
+/assets/beirut.webp
+/assets/rawad.jpg
+/assets/star.svg

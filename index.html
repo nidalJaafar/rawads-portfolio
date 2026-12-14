@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff0d3" />
+    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rawad Salha — RawAds®" />
+    <meta
+      property="og:description"
+      content="A drive through Lebanon in 18 posters, followed by selected branding and campaign work."
+    />
+    <meta
+      property="og:url"
+      content="https://nidaljaafar.github.io/rawads-portfolio/"
+    />
+    <meta
+      property="og:image"
+      content="https://nidaljaafar.github.io/rawads-portfolio/assets/preview.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Rawad Salha’s portfolio with a blue taxi travelling along the Beirut waterfront"
+    />
+    <title>Rawad Salha — RawAds® | Graphic Designer</title>
+    <meta
+      name="description"
+      content="Rawad Salha, graphic designer based in Lebanon. Selected work in Arabic typography, branding and motion from RawAds®."
+    />
+    <link rel="icon" href="assets/rawads.svg" />
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="preload" href="assets/trip/city.webp" as="image" />
+    <script src="main.js?v=2" defer></script>
+    <script src="studio.js?v=2" defer></script>
+    <script src="journey.js" defer></script>
+    <script src="loader.js" defer></script>
+  </head>
+  <body id="top">
+    <dialog id="loader" aria-label="Loading RawAds portfolio">
+      <div class="loader-content">
+        <div class="loader-emblem">
+          <img src="assets/rawads.svg" alt="" fetchpriority="high" />
+        </div>
+        <div class="brand">RawAds<sup>®</sup></div>
+        <div
+          class="loader-route"
+          role="progressbar"
+          aria-label="Artwork loaded"
+          aria-valuenow="0"
+        >
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="loader-caption">
+          <span role="status">Loading artwork</span>
+          <span id="loader-percent" aria-hidden="true">0%</span>
+        </div>
+        <button type="button" hidden>Try again</button>
+      </div>
+    </dialog>
+    <script>
+      {
+        const loader = document.getElementById("loader");
+        loader.addEventListener("cancel", (event) => event.preventDefault());
+        const retry = loader.querySelector("button");
+        retry.onclick = () => location.reload();
+        // Keep retry available even if a deferred script stalls.
+        const timer = setTimeout(() => {
+          retry.hidden = false;
+        }, 30000);
+        loader.addEventListener("close", () => clearTimeout(timer));
+        loader.showModal();
+      }
+    </script>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 20 20 4M5 4h15v15" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 20 20">
+        <path stroke="none" fill="currentColor" d="M5 2.4v15.2L17.6 10z" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m4 4 16 16M4 20 20 4" />
+      </symbol>
+    </svg>
+    <main>
+      <section class="trip" aria-label="A drive through Lebanon">
+        <div class="stage">
+          <header>
+            <div class="mast wrap">
+              <a class="brand" href="#top" aria-label="RawAds home"
+                >RawAds<sup>®</sup></a
+              >
+              <nav id="navigation" aria-label="Main">
+                <a href="#about">About</a>
+                <a href="#work">Work</a>
+                <a
+                  href="https://www.behance.net/gallery/225700321/Portfolio"
+                  target="_blank"
+                  rel="noopener"
+                  >Behance <svg><use href="#arrow" /></svg
+                ></a>
+                <a
+                  href="https://www.instagram.com/salha_rawad/"
+                  target="_blank"
+                  rel="noopener"
+                  >Instagram <svg><use href="#arrow" /></svg
+                ></a>
+              </nav>
+              <a class="talk" href="#contact"
+                >Let’s talk <svg><use href="#arrow" /></svg
+              ></a>
+              <button
+                class="menu"
+                aria-label="Open menu"
+                aria-controls="navigation"
+                aria-expanded="false"
+              >
+                <span></span><span></span>
+              </button>
+            </div>
+          </header>
+          <div class="world">
+            <div class="track">
+              <section class="scene start" aria-label="Beirut">
+                <div class="sky"><span lang="ar" dir="rtl">لبنان</span></div>
+                <div class="intro">
+                  <h1>
+                    Rawad<br />Salha<img
+                      class="spark"
+                      src="assets/rawads.svg"
+                      alt=""
+                    />
+                  </h1>
+                  <p>
+                    Graphic designer based in Lebanon.<br /><span
+                      >Branding, Arabic typography &amp; motion.</span
+                    >
+                  </p>
+                  <div class="hero-actions">
+                    <button id="showreel">
+                      <span class="play"
+                        ><svg><use href="#play" /></svg></span
+                      >Play showreel <small>00:14</small>
+                    </button>
+                    <a href="#work"
+                      >View work
+                      <svg aria-hidden="true"><use href="#arrow" /></svg
+                    ></a>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="street" aria-hidden="true">
+            <div class="stripes"></div>
+            <div class="taxi">
+              <img src="assets/trip/taxi.webp" alt="" />
+              <i></i><i></i>
+            </div>
+          </div>
+          <div class="dashboard wrap">
+            <button id="drive">
+              <svg viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8" /></svg
+              ><span>Scroll to drive</span>
+            </button>
+            <div class="route" role="group" aria-label="Choose a stop"></div>
+            <div class="controls">
+              <span id="place" aria-live="polite"></span>
+              <button id="backward" aria-label="Previous stop">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <button id="forward" aria-label="Next stop">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <div
+          class="portrait"
+          role="img"
+          aria-label="Rawad Salha’s self-portrait collage"
+        ></div>
+        <div class="bio">
+          <h2>Hello<span>!</span></h2>
+          <p>
+            I’m Rawad Salha, the designer behind RawAds®. I’ve worked as a
+            freelance graphic designer in Lebanon since 2019.
+          </p>
+          <p>
+            I design identities, packaging, posters and social campaigns. For my
+            Lebnene series, I pair Arabic lyrics with scenes I know from home. A
+            car heads back to the village, a shopkeeper takes a break, a kite
+            catches the wind.
+          </p>
+          <dl>
+            <div>
+              <dt>Experience</dt>
+              <dd>Graphic designer at Jade Media, 2020–2024</dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>
+                BA in Graphic Design, Lebanese International University, 2024
+              </dd>
+            </div>
+            <div>
+              <dt>Tools</dt>
+              <dd>Illustrator, Photoshop, After Effects and Premiere Pro</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Arabic and English</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="work" class="wrap">
+        <div class="section-heading">
+          <h2 aria-label="Selected Work">
+            Selected W<img src="assets/rawads.svg" alt="" />rk
+          </h2>
+          <div class="views" role="group" aria-label="Work layout">
+            <button
+              data-layout="grid"
+              aria-pressed="true"
+              aria-label="Grid view"
+            >
+              <svg viewBox="0 0 20 20" fill="currentColor" stroke="none">
+                <path
+                  d="M1 1h7.6v7.6H1zM11.4 1H19v7.6h-7.6zM1 11.4h7.6V19H1zM11.4 11.4H19V19h-7.6z"
+                />
+              </svg>
+            </button>
+            <button
+              data-layout="list"
+              aria-pressed="false"
+              aria-label="List view"
+            >
+              <svg viewBox="0 0 20 20">
+                <path d="M0 3h20M0 10h20M0 17h20" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="filters" role="group" aria-label="Filter work">
+          <button aria-pressed="true" data-filter="all">All</button>
+          <button aria-pressed="false" data-filter="identity">
+            Brand identity
+          </button>
+          <button aria-pressed="false" data-filter="social">
+            Social media
+          </button>
+          <button aria-pressed="false" data-filter="logos">Logos</button>
+          <button aria-pressed="false" data-filter="posters">Posters</button>
+          <button aria-pressed="false" data-filter="lebnene">Lebnene</button>
+        </div>
+        <div id="studio" class="grid"></div>
+        <div id="series">
+          <h3>Lebnene <sup>(18)</sup></h3>
+          <p>Arabic lettering and motion inspired by Lebanese songs.</p>
+          <div class="grid" id="gallery"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap" id="contact">
+      <p>Have a project in mind?</p>
+      <a class="contact-link" href="mailto:rawad.salha99@gmail.com"
+        >Let’s talk <svg><use href="#arrow" /></svg
+      ></a>
+      <div class="contact-options">
+        <a href="mailto:rawad.salha99@gmail.com">rawad.salha99@gmail.com</a>
+        <a href="https://wa.me/96176549920" target="_blank" rel="noopener"
+          >WhatsApp <svg><use href="#arrow" /></svg
+        ></a>
+        <a href="https://ig.me/m/salha_rawad" target="_blank" rel="noopener"
+          >Instagram DM <svg><use href="#arrow" /></svg
+        ></a>
+        <a
+          href="https://www.behance.net/gallery/225700321/Portfolio"
+          target="_blank"
+          rel="noopener"
+          >Behance <svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+      <div class="end">
+        <span>© RawAds® 2026</span>
+        <a
+          href="https://www.instagram.com/salha_rawad/"
+          target="_blank"
+          rel="noopener"
+          >@salha_rawad <svg><use href="#arrow" /></svg
+        ></a>
+        <a href="#top"
+          >Back to top <svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <div class="viewer-header">
+        <h2 id="viewer-title"></h2>
+        <button id="dismiss" aria-label="Close viewer">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="media"></div>
+      <div class="viewer-footer">
+        <a id="original" target="_blank" rel="noopener"
+          >View on Instagram <svg><use href="#arrow" /></svg
+        ></a>
+        <div class="paging">
+          <button id="prev" aria-label="Previous project">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <span id="position"></span>
+          <button id="next" aria-label="Next project">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="case" aria-labelledby="case-name">
+      <div class="case-bar">
+        <a
+          href="https://www.behance.net/gallery/225700321/Portfolio"
+          target="_blank"
+          rel="noopener"
+          >View on Behance <svg><use href="#arrow" /></svg
+        ></a>
+        <button id="close-case" aria-label="Close project">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="case-body">
+        <div class="case-intro">
+          <div id="discipline"></div>
+          <h2 id="case-name"></h2>
+          <p id="case-story"></p>
+          <div id="sections" role="group" aria-label="Project sections"></div>
+          <div class="case-nav">
+            <button aria-label="Previous design">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <span id="case-index"></span>
+            <button aria-label="Next design">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <div id="plates"></div>
+      </div>
+      <button id="next-case"></button>
+    </dialog>
+    <dialog id="detail" aria-label="Enlarged artwork">
+      <button aria-label="Close enlargement">
+        <svg><use href="#close" /></svg>
+      </button>
+      <div></div>
+    </dialog>
+  </body>
+</html>
