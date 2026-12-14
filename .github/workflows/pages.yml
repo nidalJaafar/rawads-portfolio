@@ -38,7 +38,7 @@ jobs:
           done
           # Use the configured Pages address for both social preview URLs.
           test -n "$SITE_URL"
-          sed "s|https://nidaljaafar.github.io/rawads-portfolio/|${SITE_URL%/}/|g" index.html > _site/index.html
+          sed "s|https://rawads.design/|${SITE_URL%/}/|g" index.html > _site/index.html
           cp styles.css _site/
           cp -R assets _site/
       - uses: actions/upload-pages-artifact@v5
